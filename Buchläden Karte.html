@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buchhandlungen Mannheim</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Font Awesome für Buch-Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    h2 {
+      margin: 0;
+      padding: 12px;
+      font-family: sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+      border-bottom: 1px solid #ddd;
+    }
+    #map {
+      flex: 1;
+      width: 100%;
+    }
+    .book-icon {
+      background-color: #fff;
+      border-radius: 50%;
+      border: 2px solid #1e3a8a;
+      text-align: center;
+      font-size: 18px;
+      line-height: 30px;
+      width: 30px;
+      height: 30px;
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <h2>Buchhandlungen in Mannheim</h2>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Karte initialisieren
+    var map = L.map('map');
+
+    // Helle, minimalistische Hintergrundkarte
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> Mitwirkende &copy; <a href="https://carto.com/">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Daten der Buchhandlungen
+    var shops = [
+      {
+        name: "Bücherkabinett Karin Hoffmann",
+        address: "Lameystraße 21, 68165 Mannheim",
+        lat: 49.487219999815096,
+        lng: 8.479325157760021,
+        url: "https://buecherkabinett-mannheim.buchkatalog.de/"
+      },
+      {
+        name: "Frauenbuchladen Xanthippe",
+        address: "T3 4, 68161 Mannheim",
+        lat: 49.490648943109676,
+        lng: 8.470913749992391,
+        url: "https://www.frauenbuchladen-xanthippe.de/"
+      },
+      {
+        name: "Quadrate-Buchhandlung",
+        address: "R1 7, 68161 Mannheim",
+        lat: 49.48996584114996,
+        lng: 8.46837735483436,
+        url: "http://www.quadrate-buchhandlung.de/"
+      },
+      {
+        name: "Paper Street Comic Company",
+        address: "S2 18, 68161 Mannheim",
+        lat: 49.489758864542736,
+        lng: 8.469864295540377,
+        url: "https://paperstreetcomiccompany.com/"
+      },
+      {
+        name: "Bücher Bender",
+        address: "O4 2, 68161 Mannheim",
+        lat: 49.486238266471695,
+        lng: 8.468316288062686,
+        url: "https://buecher-bender.buchhandlung.de/shop/"
+      },
+      {
+        name: "Buchladen Lindenhof",
+        address: "Meerfeldstraße 38, 68163 Mannheim",
+        lat: 49.4757644793721,
+        lng: 8.468449379235373,
+        url: "https://www.genialokal.de/buchhandlung/mannheim-lindenhof/buchladen-lindenhof/"
+      },
+      {
+        name: "Buchhandlung Böttger (Inh. Verena Keller)",
+        address: "Sennteichpl. 2, 68199 Mannheim",
+        lat: 49.45686821797678,
+        lng: 8.482657642902293,
+        url: "https://buch-boettger.buchhandlung.de/shop/"
+      },
+      {
+        name: "Buchhandlung Schwarz auf Weiß",
+        address: "Friedrichstraße 11A, 68199 Mannheim",
+        lat: 49.45458070538439,
+        lng: 8.492871494079212,
+        url: "http://www.seitenzahl.com/"
+      },
+      {
+        name: "Die Wortfreunde - Antiquariat Wirthwein",
+        address: "S6 36, 68161 Mannheim",
+        lat: 49.487986174449915,
+        lng: 8.473776351164695,
+        url: "http://www.diewortfreunde.de/"
+      }
+    ];
+
+    // Marker-Icon (Font Awesome Buch, blau)
+    var bookIcon = L.divIcon({
+      html: '<div class="book-icon"><i class="fas fa-book"></i></div>',
+      className: "",
+      iconSize: [30, 30],
+      popupAnchor: [0, -10]
+    });
+
+    // Marker setzen + Bounds berechnen
+    var markers = [];
+    shops.forEach(function(shop) {
+      var marker = L.marker([shop.lat, shop.lng], { icon: bookIcon }).addTo(map);
+      marker.bindPopup(
+        "<b>" + shop.name + "</b><br>" +
+        shop.address + "<br>" +
+        "<a href='" + shop.url + "' target='_blank'>Zur Website</a>"
+      );
+      markers.push([shop.lat, shop.lng]);
+    });
+
+    // Karte so zoomen, dass alle Marker sichtbar sind
+    var bounds = L.latLngBounds(markers);
+    map.fitBounds(bounds, { padding: [50, 50] });
+  </script>
+</body>
+</html>
